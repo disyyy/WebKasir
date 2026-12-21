@@ -1,6 +1,8 @@
 // server/seed.js
 const mongoose = require('mongoose');
 const Menu = require('./models/Menu');
+const User = require('./models/User');
+const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 // Daftar Menu Awal
@@ -31,6 +33,13 @@ const importData = async () => {
         
         // Masukkan data baru
         await Menu.insertMany(menuItems);
+
+        // Akun demo untuk login pertama kali (dibuat sekali saja)
+        if (!(await User.findOne({ username: 'kasir' }))) {
+            const password = await bcrypt.hash('kasir123', 10);
+            await User.create({ username: 'kasir', password, role: 'kasir' });
+            console.log('👤 Akun demo dibuat: kasir / kasir123');
+        }
         
         console.log('✨ Data Menu berhasil di-import!');
         process.exit();

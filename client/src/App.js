@@ -8,16 +8,15 @@ function App() {
   return (
     // Membungkus aplikasi dengan Router
     <Router>
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <Routes>
+      <Routes>
           {/* Rute untuk halaman Login */}
-          <Route path="/" element={<Login />} />
+          <Route path="/" element={
+              <div className="min-h-screen bg-stone-100 flex items-center justify-center p-4"><Login /></div>} />
           
           {/* Rute untuk halaman Dashboard (setelah login) */}
           <Route path="/dashboard" element={
               <ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        </Routes>
-      </div>
+      </Routes>
     </Router>
   );
 }

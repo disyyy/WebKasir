@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api, { errorMessage } from '../api';
 import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
@@ -9,8 +9,6 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-
-    const API_URL = 'http://localhost:5000/api/auth/login';
 
     React.useEffect(() => {
         const token = localStorage.getItem('token');
@@ -27,7 +25,7 @@ const Login = () => {
 
         try {
             // Mengirim data login ke API Backend
-            const response = await axios.post(API_URL, {
+            const response = await api.post('/auth/login', {
                 username,
                 password,
             });
@@ -35,7 +33,8 @@ const Login = () => {
             // Jika Backend merespons 200/sukses
             if (response.data.token) {
                 localStorage.setItem('token', response.data.token);
-                localStorage.setItem('userRole', response.data.role);
+                localStorage.setItem('userRole', response.data.role || 'kasir');
+                localStorage.setItem('username', response.data.username || username);
 
                navigate('/dashboard');
             } else {
@@ -44,11 +43,7 @@ const Login = () => {
 
         } catch (err) {
             // Menangani error dari Backend (misalnya, kredensial salah)
-            if (err.response && err.response.data && err.response.data.msg) {
-                setError(err.response.data.msg);
-            } else {
-                setError('Terjadi kesalahan jaringan atau server.');
-            }
+            setError(errorMessage(err));
         } finally {
             setLoading(false);
         }
@@ -56,7 +51,10 @@ const Login = () => {
 
    return (
         <div className="bg-white p-8 rounded-lg shadow-2xl w-full max-w-md">
-            <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">Login Admin</h2>
+            <div className="text-center mb-6">
+                <div className="text-3xl font-extrabold text-stone-900">☕ Web<span className="text-amber-500">Kasir</span></div>
+                <p className="text-sm text-stone-500 mt-1">Masuk untuk mulai mencatat pesanan</p>
+            </div>
             
             {error && (
                 <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
@@ -70,7 +68,7 @@ const Login = () => {
                         Username
                     </label>
                     <input
-                        className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500"
+                        className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-amber-500"
                         id="username"
                         type="text"
                         placeholder="Masukkan Username"
@@ -85,7 +83,7 @@ const Login = () => {
                         Password
                     </label>
                     <input
-                        className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500"
+                        className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline focus:border-amber-500"
                         id="password"
                         type="password"
                         placeholder="********"
@@ -97,7 +95,7 @@ const Login = () => {
                 </div>
                 <div className="flex items-center justify-center">
                     <button
-                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded focus:outline-none focus:shadow-outline transition duration-150 disabled:opacity-50"
+                        className="w-full bg-stone-900 hover:bg-stone-700 text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:shadow-outline transition duration-150 disabled:opacity-50"
                         type="submit"
                         disabled={loading}
                     >
