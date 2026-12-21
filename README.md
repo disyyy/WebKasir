@@ -1,6 +1,6 @@
 # ☕ WebKasir — Cafe Point of Sale (POS)
 
-A full-stack point-of-sale web application for small cafes. Cashiers log in, manage the menu, and record customer orders, replacing manual note-taking with a simple digital workflow.
+A full-stack point-of-sale web application for small cafes, built to replace manual note-taking with a simple digital workflow. The REST API (auth, menu, orders) is complete; the React frontend currently covers login and a protected dashboard, with menu and order screens in progress.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-Express_5-339933?logo=node.js&logoColor=white)
@@ -10,14 +10,14 @@ A full-stack point-of-sale web application for small cafes. Cashiers log in, man
 ## 💡 Problem & Solution
 
 Many small cafes still track orders on paper, which makes it hard to see sales totals and slows down service.
-**WebKasir** gives cashiers one dashboard to view the menu, create orders, and update order status, with every transaction stored in a database for later reporting.
+**WebKasir** aims to give cashiers one dashboard to view the menu, create orders, and update order status, with every transaction stored in a database for later reporting.
 
 ## ✨ Features
 
-- 🔐 **Authentication**: register & login with hashed passwords (bcrypt) and JWT-protected routes
-- 📋 **Menu management (CRUD)**: add, edit, delete, and toggle availability of items by category (food, drinks, snacks)
-- 🧾 **Order management**: create orders with multiple items and quantities, automatic total, status `pending` / `completed` / `canceled`
-- 🛡️ **Protected routes on the frontend**: dashboard is only accessible after login
+- 🔐 **Authentication (API)**: register & login with hashed passwords (bcrypt) and JWT-protected routes
+- 📋 **Menu management (API, CRUD)**: add, edit, delete, and toggle availability of items by category (food, drinks, snacks)
+- 🧾 **Order management (API)**: create orders with multiple items and quantities, status `pending` / `completed` / `canceled`
+- 🛡️ **React frontend**: login page and a protected dashboard, only accessible after login
 
 ## 🛠️ Tech Stack
 
@@ -74,6 +74,8 @@ npm start                 # runs on http://localhost:3000
 
 ## 🗺️ Roadmap
 
+- [ ] Menu & order screens in the React dashboard
+- [ ] Calculate order totals on the server from menu prices
 - [ ] Daily / monthly sales report
 - [ ] Printable receipts
 - [ ] Role-based access (admin vs cashier)
